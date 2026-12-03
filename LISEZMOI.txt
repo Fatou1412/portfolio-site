@@ -1,0 +1,13 @@
+MODIFIER
+- index.html : les textes
+- style.css  : les couleurs (en haut du fichier) et la mise en page
+- script.js  : les interactions
+- docs/      : les pages des rapports
+Ouvrez index.html dans un navigateur pour voir le résultat.
+
+HÉBERGER SUR GITHUB PAGES
+1. Sur github.com, créez un dépôt public, par exemple "portfolio".
+2. "Add file" > "Upload files" : déposez index.html, style.css, script.js et le dossier docs.
+3. Settings > Pages > Deploy from a branch > main, dossier / (root) > Save.
+4. Après quelques minutes : https://fatou1412.github.io/portfolio/
+Tout ce qui est dans le dépôt est public (rapports et e-mail compris).

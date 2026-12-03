@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Ndèye Fatou Diop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<nav><a href="#accueil" class="logo">NFD</a><div><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div><button id="theme" aria-label="Changer de thème">◐</button></nav>
+
+<header class="hero" id="accueil"><div class="wrap">
+  <p class="badge">Disponible pour un stage de fin d’études · 5 mois</p>
+  <h1>Ndèye Fatou<br><span>Diop</span></h1>
+  <p class="lead">Étudiante en Master 2 Économie d’Entreprise et des Marchés à l’Université de Tours. Je transforme des données en analyses et en dashboards avec R, SQL et Python.</p>
+  <div class="actions"><a class="btn" href="#projets">Voir mes projets</a><a class="btn ghost" href="#contact">Me contacter</a></div>
+</div></header>
+
+<main>
+<section id="projets" class="wrap"><h2>Mes projets</h2>
+  <div class="filters"><button data-filter="all" aria-pressed="true">Tous</button><button data-filter="data" aria-pressed="false">Data</button><button data-filter="eco" aria-pressed="false">Économie</button><button data-filter="web" aria-pressed="false">Web</button></div>
+  
+  <article class="project" data-tags="data">
+    <div><p class="kicker">Datamining · 2025-2026 · projet à trois</p><h3>Performance énergétique des logements</h3><div class="tabs"><div role="tablist"><button role="tab" aria-selected="true">Question</button><button role="tab" aria-selected="false">Méthode</button><button role="tab" aria-selected="false">Résultat</button></div><p role="tabpanel">Quels profils de logements se dégagent des diagnostics (DPE), et qu’est-ce qui les distingue ?</p><p role="tabpanel" hidden>Appariement des DPE et des consommations réelles de 2024 par adresse, ACP, AFC, ACM puis classification hiérarchique.</p><p role="tabpanel" hidden>Trois profils : un parc récent et performant, un parc d’après-guerre intermédiaire et un parc ancien de petites surfaces, souvent classé F ou G.</p></div><div class="actions"><a class="btn" href="https://ndeyefatou2001.shinyapps.io/DPE_ODU/" target="_blank" rel="noopener">Ouvrir le dashboard</a><button class="btn ghost" data-doc="dpe" data-pages="20" data-width="2" data-title="Rapport DPE">Lire le rapport (20 pages)</button></div></div>
+    <div class="viz"><p class="viz-title">Touchez une étiquette</p><div class="dpe"><button class="dpe-bar lA" data-label="A" data-n="28"><span style="height:2.0%"></span><b>A</b></button><button class="dpe-bar lB" data-label="B" data-n="163"><span style="height:6.6%"></span><b>B</b></button><button class="dpe-bar lC" data-label="C" data-n="2052"><span style="height:83.2%"></span><b>C</b></button><button class="dpe-bar lD" data-label="D" data-n="2466"><span style="height:100.0%"></span><b>D</b></button><button class="dpe-bar lE" data-label="E" data-n="1586"><span style="height:64.3%"></span><b>E</b></button><button class="dpe-bar lF" data-label="F" data-n="605"><span style="height:24.5%"></span><b>F</b></button><button class="dpe-bar lG" data-label="G" data-n="256"><span style="height:10.4%"></span><b>G</b></button></div><p class="readout" id="dpe-out" aria-live="polite">7 156 logements au total</p></div>
+  </article>
+  <article class="project" data-tags="eco data">
+    <div><p class="kicker">Mémoire de Master 1 · 2025-2026</p><h3>Prix des véhicules d’occasion</h3><div class="tabs"><div role="tablist"><button role="tab" aria-selected="true">Question</button><button role="tab" aria-selected="false">Méthode</button><button role="tab" aria-selected="false">Résultat</button></div><p role="tabpanel">Quels sont les déterminants du prix de revente d’un véhicule d’occasion ?</p><p role="tabpanel" hidden>Nettoyage d’une base de 19 237 annonces (15 644 retenues), ACP, régression sur le logarithme du prix, erreurs robustes HC3.</p><p role="tabpanel" hidden>Une année d’âge en plus est associée à un prix inférieur d’environ 5 %. Le modèle explique 29 % de la variation du logarithme du prix.</p></div><div class="actions"><button class="btn ghost" data-doc="auto" data-pages="29" data-width="2" data-title="Mémoire véhicules d’occasion">Lire le mémoire (29 pages)</button></div></div>
+    <div class="viz"><label class="viz-title" for="age">Effet de l’âge : <output id="age-years">5</output> ans de plus</label>
+<input type="range" id="age" min="0" max="15" value="5"><p class="big" id="age-out">−22 %</p>
+<p class="note">Écart de prix estimé par le modèle, les autres caractéristiques (dont le kilométrage) restant identiques. Association statistique, pas une cote.</p></div>
+  </article>
+  <article class="project" data-tags="eco">
+    <div><p class="kicker">Économétrie de panel · 2025-2026</p><h3>Capital humain et chômage régional</h3><div class="tabs"><div role="tablist"><button role="tab" aria-selected="true">Question</button><button role="tab" aria-selected="false">Méthode</button><button role="tab" aria-selected="false">Résultat</button></div><p role="tabpanel">Une part plus élevée de diplômés du supérieur va-t-elle avec un chômage plus faible dans les régions françaises ?</p><p role="tabpanel" hidden>Données Eurostat 2013-2020 (204 observations), modèles poolé, à effets fixes et à effets aléatoires, test de Hausman.</p><p role="tabpanel" hidden>Avec les effets fixes, 1 point de diplômés en plus est associé à 0,235 point de chômage en moins. Le test de Hausman (p = 0,047) fait préférer ce modèle, de peu.</p></div><div class="actions"><button class="btn ghost" data-doc="chom" data-pages="8" data-width="1" data-title="Rapport chômage régional">Lire le rapport (8 pages)</button></div></div>
+    <div class="viz"><p class="viz-title">Comparez les modèles</p><div class="models">
+<button data-coef="0.471" aria-pressed="false">MCO poolé</button><button data-coef="0.298" aria-pressed="false">Effets aléatoires</button><button data-coef="0.235" aria-pressed="true">Effets fixes (retenu)</button></div>
+<p class="big" id="coef-out">−0,235</p><div class="meter"><span id="coef-bar" style="width:49.9%"></span></div>
+<p class="note">Points de chômage associés à 1 point de diplômés du supérieur en plus.</p></div>
+  </article>
+  <article class="project solo" data-tags="eco">
+    <div><p class="kicker">Projet de Master</p><h3>Accès au crédit et effet du genre</h3><p>Étude des refus de crédit, des montants obtenus et de la confiance lors des demandes, avec des variables de contrôle (revenu, études, origine, composition du ménage) pour isoler l’effet du genre.</p><div class="actions"></div></div>
+    
+  </article>
+  <article class="project solo" data-tags="web">
+    <div><p class="kicker">Projet de Master · HTML et CSS</p><h3>Site de la réserve de Fathala, Sénégal</h3><p>Site de présentation de la réserve : activités, hébergement, restauration et galerie photo.</p><div class="actions"><a class="btn" href="https://fatou1412.github.io/Mon-Site-Fathala/" target="_blank" rel="noopener">Visiter le site</a></div></div>
+    
+  </article>
+</section>
+<section id="competences" class="wrap"><h2>Compétences</h2><div class="cols">
+<div><div class="item"><strong>Outils</strong><br>R (ggplot2, Shiny), SQL, Python (SymPy), HTML/CSS</div><div class="item"><strong>Langues</strong><br>Français courant, anglais B1</div></div>
+<div><div class="item"><strong>Méthodes</strong><br>Économétrie, analyse factorielle, nettoyage et visualisation de données, rapports d’analyse économique</div><div class="item"><strong>Qualités</strong><br>Rigueur, autonomie, esprit d’équipe</div></div>
+</div>
+
+</section>
+<section id="parcours" class="wrap"><h2>Parcours</h2><div class="cols">
+  <div class="timeline"><h3>Expériences et engagements</h3>
+<div class="item"><strong>Assistante du directeur des marchés</strong><div class="mut">CGF Bourse, Sénégal · juillet à août 2022</div>Rapports financiers sur les sociétés cotées, suivi des cours et propositions d’actions aux clients.</div>
+<div class="item"><strong>Assistante comptable et caisse</strong><div class="mut">West Africa Logistics Limited, Sénégal · octobre à novembre 2020</div>Facturation des conteneurs et enregistrement des opérations comptables.</div>
+<div class="item"><strong>Bénévole, pôle opérations</strong><div class="mut">Cop1 Tours · depuis novembre 2025</div>Distributions alimentaires, commandes à la Banque Alimentaire, articles web.</div>
+<div class="item"><strong>Trésorière du club d’anglais</strong><div class="mut">ESC Dakar · janvier 2020 à juin 2021</div>Gestion de la caisse et suivi des dépenses.</div>
+</div>
+  <div class="timeline"><h3>Formation</h3>
+<div class="item"><strong>Master Économie d’Entreprise et des Marchés</strong><div class="mut">Université de Tours · depuis septembre 2025</div></div>
+<div class="item"><strong>Licence Gestion des Organisations</strong><div class="mut">CNAM, Tours · depuis octobre 2024, en parallèle</div></div>
+<div class="item"><strong>Licence Économie de l’Entreprise</strong><div class="mut">Université de Tours · 2022 à 2024</div></div>
+<div class="item"><strong>Master 1</strong><div class="mut">ESC Dakar · 2021 à 2022</div></div>
+<div class="item"><strong>Bachelor en Gestion</strong><div class="mut">ESC Dakar · 2018 à 2021</div></div>
+</div>
+</div></section>
+<section id="contact" class="contact"><div class="wrap"><h2>Travaillons ensemble</h2>
+  <p>Je recherche un stage de 5 mois en data ou en économie.</p>
+  <p class="mail" id="mail">ndeyefatou2001@yahoo.fr</p>
+  <div class="actions"><button class="btn" id="copy">Copier l’adresse</button>
+  <a class="btn ghost" href="https://www.linkedin.com/in/nd%C3%A8ye-fatou-diop-6b88b8218/" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn ghost" href="https://github.com/Fatou1412" target="_blank" rel="noopener">GitHub</a></div>
+</div></section>
+</main>
+
+<dialog id="viewer"><div class="bar"><strong id="viewer-title"></strong><button id="close">Fermer</button></div><div id="viewer-pages"></div></dialog>
+<script src="script.js"></script>
+</body>
+</html>
